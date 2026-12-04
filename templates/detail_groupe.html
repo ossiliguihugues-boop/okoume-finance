@@ -2,12 +2,14 @@
 {% block titre %}{{ groupe.nom }} — Okoumé Finance{% endblock %}
 {% block theme %}bleu{% endblock %}
 {% block contenu %}
-    <div class="entete-page">
+            <div class="entete-page">
+        {% if groupe.photo_url %}
+            <img src="{{ groupe.photo_url }}" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:14px;" alt="{{ groupe.nom }}">
+        {% endif %}
         <h1>{{ groupe.nom }}</h1>
         <p>{{ groupe.montant_cotisation }} FCFA / {{ groupe.frequence }} — {{ groupe.membres|length }} / {{ groupe.nb_membres }} places</p>
         {% if groupe.description %}<p>{{ groupe.description }}</p>{% endif %}
     </div>
-
     {% with messages = get_flashed_messages() %}
         {% if messages %}
             <p class="message-etat">{{ messages[0] }}</p>
